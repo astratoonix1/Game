@@ -1,4 +1,5 @@
 import os
+import html
 import re
 import hashlib
 import logging
@@ -95,7 +96,8 @@ def handle(msg):
     key = (chat_id, user)
 
     def say(t):
-        tg("sendMessage", chat_id=chat_id, text=t, reply_to_message_id=msg.get("message_id"),
+        t = html.escape(t.replace("**", ""), quote=False)
+        tg("sendMessage", chat_id=chat_id, text=f"<b>{t}</b>", parse_mode="HTML", reply_to_message_id=msg.get("message_id"),
            allow_sending_without_reply=True)
 
     if text.startswith("/start"):
