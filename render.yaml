@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: telegram-ai-bot
+    runtime: docker
+    plan: free
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+      - key: MODEL_NAME
+        value: Qwen/Qwen2.5-7B-Instruct
